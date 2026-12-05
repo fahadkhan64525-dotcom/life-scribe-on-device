@@ -351,6 +351,7 @@ const Index = () => {
       <JournalHeader 
         searchQuery={searchQuery} 
         onSearchChange={setSearchQuery}
+        onAddEntry={() => setIsWritingModalOpen(true)}
         onFilterToday={handleFilterToday}
         onFilterPhotos={handleFilterPhotos}
         onFilterMusic={handleFilterMusic}

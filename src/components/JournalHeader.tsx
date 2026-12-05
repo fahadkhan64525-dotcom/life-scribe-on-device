@@ -1,4 +1,4 @@
-import { Search, Calendar, Camera, Music, Settings, X } from "lucide-react";
+import { Search, Calendar, Camera, Music, Settings, X, PenLine } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +7,7 @@ import { Logo } from "@/components/Logo";
 interface JournalHeaderProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  onAddEntry: () => void;
   onFilterToday?: () => void;
   onFilterPhotos?: () => void;
   onFilterMusic?: () => void;
@@ -14,103 +15,108 @@ interface JournalHeaderProps {
   onClearFilters?: () => void;
 }
 
-export function JournalHeader({ searchQuery, onSearchChange, onFilterToday, onFilterPhotos, onFilterMusic, activeFilter = 'all', onClearFilters }: JournalHeaderProps) {
+export function JournalHeader({ searchQuery, onSearchChange, onAddEntry, onFilterToday, onFilterPhotos, onFilterMusic, activeFilter = 'all', onClearFilters }: JournalHeaderProps) {
   const navigate = useNavigate();
   
   return (
-    <header className="relative bg-gradient-hero border-b border-journal-accent/20 px-4 sm:px-6 py-6 sm:py-12 overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 paper-texture opacity-30"></div>
-      <div className="absolute top-0 left-1/4 w-32 h-32 bg-gradient-sage rounded-full opacity-10 blur-3xl animate-float"></div>
-      <div className="absolute bottom-0 right-1/4 w-40 h-40 bg-gradient-warm rounded-full opacity-10 blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-      
-      <div className="relative max-w-4xl mx-auto">
-        <div className="mb-6 sm:mb-8 text-center">
-          <div className="flex items-center justify-center gap-3 mb-3 sm:mb-4">
-            <Logo />
-          </div>
-          <h1 className="text-3xl sm:text-hero font-display font-medium text-foreground mb-3 sm:mb-4 text-shimmer tracking-wide">
-            Whispers of Time
-          </h1>
-          <p className="text-sm sm:text-xl text-journal-text-soft max-w-2xl mx-auto leading-relaxed font-light px-2">
-            Where your thoughts become timeless memories, 
-            <span className="text-primary font-medium"> beautifully preserved forever</span>
-          </p>
-        </div>
-        
-        <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center">
-          <div className="relative flex-1 max-w-md group">
-            <div className="absolute inset-0 bg-gradient-sage rounded-lg opacity-20 blur-sm group-focus-within:opacity-30 transition-opacity duration-300"></div>
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
-              <Input
-                placeholder="Search your memories..."
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                className="pl-12 pr-4 py-4 text-lg bg-card/80 backdrop-blur-sm border-journal-accent/30 focus:border-primary shadow-paper hover:shadow-gentle transition-all duration-300 rounded-lg"
-              />
+    <header className="relative overflow-hidden border-b border-journal-accent/30 bg-gradient-hero">
+      <div className="pointer-events-none absolute inset-0 paper-texture opacity-20" />
+
+      <div className="relative mx-auto max-w-5xl px-4 pb-6 pt-5 sm:px-6 sm:pb-8 sm:pt-7">
+        <div className="mb-7 flex items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <Logo size="sm" className="shrink-0" />
+            <div className="border-l border-journal-accent/50 pl-3">
+              <p className="text-xs font-medium uppercase text-primary">A personal journal</p>
+              <p className="text-sm text-muted-foreground">Moments, kept close</p>
             </div>
           </div>
-          
-          <div className="flex gap-3 flex-wrap justify-center">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => navigate("/settings")}
+            className="shrink-0 border-journal-accent/40 bg-card/70"
+            aria-label="Settings"
+            title="Settings"
+          >
+            <Settings className="h-4 w-4" />
+          </Button>
+        </div>
+
+        <div className="mb-6 max-w-3xl">
+          <h1 className="font-display text-4xl font-medium leading-tight text-foreground sm:text-5xl">
+            Whispers of Time
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-journal-text-soft sm:text-base">
+            A quiet place to gather the days, people, and little moments you want to remember.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="relative min-w-0 flex-1">
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder="Search your memories..."
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              className="h-11 border-journal-accent/40 bg-card/80 pl-10 shadow-paper"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
             {activeFilter !== 'all' && (
               <Button 
                 variant="outline" 
-                size="lg" 
+                size="sm"
                 onClick={onClearFilters}
-                className="glass border-red-500/30 bg-red-500/10 text-red-600 hover:bg-red-500/20 hover:shadow-gentle transition-all duration-300 group animate-fade-in"
+                className="border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/15"
+                title="Clear filters"
               >
-                <X className="w-5 h-5 sm:mr-2 group-hover:scale-110 transition-transform duration-200" />
+                <X className="h-4 w-4 sm:mr-2" />
                 <span className="hidden sm:inline">Clear</span>
               </Button>
             )}
             <Button 
               variant="outline" 
-              size="lg" 
+              size="sm"
               onClick={onFilterToday}
-              className={`glass border-journal-accent/30 hover:shadow-gentle transition-all duration-300 group ${
-                activeFilter === 'today' 
-                  ? 'bg-blue-500/20 text-blue-600 border-blue-500/50' 
-                  : 'hover:bg-blue-500/10 hover:text-blue-600'
-              }`}
+              className={activeFilter === 'today' ? 'border-primary/40 bg-primary/10 text-primary' : 'border-journal-accent/40'}
+              aria-pressed={activeFilter === 'today'}
+              title="Today"
             >
-              <Calendar className="w-5 h-5 sm:mr-2 group-hover:scale-110 transition-transform duration-200" />
+              <Calendar className="h-4 w-4 sm:mr-2" />
               <span className="hidden sm:inline">Today</span>
             </Button>
             <Button 
               variant="outline" 
-              size="lg" 
+              size="sm"
               onClick={onFilterPhotos}
-              className={`glass border-journal-accent/30 hover:shadow-gentle transition-all duration-300 group ${
-                activeFilter === 'photos' 
-                  ? 'bg-purple-500/20 text-purple-600 border-purple-500/50' 
-                  : 'hover:bg-purple-500/10 hover:text-purple-600'
-              }`}
+              className={activeFilter === 'photos' ? 'border-primary/40 bg-primary/10 text-primary' : 'border-journal-accent/40'}
+              aria-pressed={activeFilter === 'photos'}
+              title="Photos"
             >
-              <Camera className="w-5 h-5 sm:mr-2 group-hover:scale-110 transition-transform duration-200" />
+              <Camera className="h-4 w-4 sm:mr-2" />
               <span className="hidden sm:inline">Photos</span>
             </Button>
             <Button 
               variant="outline" 
-              size="lg" 
+              size="sm"
               onClick={onFilterMusic}
-              className={`glass border-journal-accent/30 hover:shadow-gentle transition-all duration-300 group ${
-                activeFilter === 'music' 
-                  ? 'bg-green-500/20 text-green-600 border-green-500/50' 
-                  : 'hover:bg-green-500/10 hover:text-green-600'
-              }`}
+              className={activeFilter === 'music' ? 'border-primary/40 bg-primary/10 text-primary' : 'border-journal-accent/40'}
+              aria-pressed={activeFilter === 'music'}
+              title="Music"
             >
-              <Music className="w-5 h-5 sm:mr-2 group-hover:scale-110 transition-transform duration-200" />
+              <Music className="h-4 w-4 sm:mr-2" />
               <span className="hidden sm:inline">Music</span>
             </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              onClick={() => navigate("/settings")}
-              className="glass border-journal-accent/30 hover:shadow-gentle transition-all duration-300 group hover:bg-orange-500/10 hover:text-orange-600"
+            <Button
+              onClick={onAddEntry}
+              size="sm"
+              className="ml-auto shrink-0 shadow-soft"
+              title="Write a new entry"
             >
-              <Settings className="w-5 h-5 sm:mr-2 group-hover:scale-110 transition-transform duration-200" />
-              <span className="hidden sm:inline">Settings</span>
+              <PenLine className="h-4 w-4 sm:mr-2" />
+              <span className="hidden sm:inline">Write</span>
             </Button>
           </div>
         </div>
