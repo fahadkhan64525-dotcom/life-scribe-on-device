@@ -204,13 +204,13 @@ export function DiaryBook({ entries, onAddContext, onEditEntry, onDeleteEntry }:
 
           {/* John Elia Shayari with enhanced styling */}
           {shayari && (
-            <div className="mb-6 p-4 bg-gradient-to-r from-accent/30 to-primary/10 rounded-xl border border-primary/20 elegant-card">
-              <div className="flex items-start gap-3">
-                <div className="p-1.5 bg-primary/20 rounded-full">
-                  <Quote className="w-4 h-4 text-primary" />
+            <div className="mb-4 sm:mb-6 p-2.5 sm:p-4 bg-gradient-to-r from-accent/30 to-primary/10 rounded-xl border border-primary/20 elegant-card">
+              <div className="flex items-start gap-2 sm:gap-3">
+                <div className="p-1 sm:p-1.5 bg-primary/20 rounded-full">
+                  <Quote className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
                 </div>
-                <div className="flex-1 space-y-2">
-                  <p className="text-foreground leading-relaxed font-serif text-base text-right ink-text" dir="rtl" style={{ fontFamily: "'Noto Nastaliq Urdu', serif" }}>
+                <div className="flex-1 space-y-1 sm:space-y-2">
+                  <p className="text-foreground leading-relaxed font-serif text-sm sm:text-base text-right ink-text" dir="rtl" style={{ fontFamily: "'Noto Nastaliq Urdu', serif" }}>
                     {shayari.urdu.split('\n').map((line, i) => (
                       <span key={i}>
                         {line}
@@ -218,7 +218,7 @@ export function DiaryBook({ entries, onAddContext, onEditEntry, onDeleteEntry }:
                       </span>
                     ))}
                   </p>
-                  <p className="text-muted-foreground leading-relaxed font-serif text-sm italic border-t border-primary/10 pt-2">
+                  <p className="text-muted-foreground leading-relaxed font-serif text-xs sm:text-sm italic border-t border-primary/10 pt-1.5 sm:pt-2">
                     {shayari.english.split('\n').map((line, i) => (
                       <span key={i}>
                         {line}
@@ -226,7 +226,7 @@ export function DiaryBook({ entries, onAddContext, onEditEntry, onDeleteEntry }:
                       </span>
                     ))}
                   </p>
-                  <p className="text-xs text-muted-foreground/70 text-right font-medium">— John Elia (جان ایلیا)</p>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground/70 text-right font-medium">— John Elia (جان ایلیا)</p>
                 </div>
               </div>
             </div>
