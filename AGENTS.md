@@ -1,0 +1,1 @@
+- Build React Three Fiber scene nodes with `createElement` instead of JSX because preview source instrumentation adds dashed metadata props that Fiber treats as nested paths.
