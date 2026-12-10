@@ -1,0 +1,3 @@
+- [ ] Add private, owner-only profile storage for selected fields.
+- [ ] Add the signed-in profile page, save/read flow, and journal navigation link.
+- [ ] Verify profile privacy and the complete signed-in flow.
