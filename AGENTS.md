@@ -1,1 +1,2 @@
 - Build React Three Fiber scene nodes with `createElement` instead of JSX because preview source instrumentation adds dashed metadata props that Fiber treats as nested paths.
+- Store profile details in an owner-keyed `public.profiles` table and profile images in a private bucket with user-ID folders, so each user's profile and image share the same access boundary.

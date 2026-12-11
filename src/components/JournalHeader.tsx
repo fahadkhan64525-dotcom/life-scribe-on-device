@@ -1,4 +1,4 @@
-import { Search, Calendar, Camera, Music, Settings, X, PenLine } from "lucide-react";
+import { Search, Calendar, Camera, Music, Settings, X, PenLine, UserRound } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -31,16 +31,28 @@ export function JournalHeader({ searchQuery, onSearchChange, onAddEntry, onFilte
               <p className="text-sm text-muted-foreground">Moments, kept close</p>
             </div>
           </div>
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => navigate("/settings")}
-            className="shrink-0 border-journal-accent/40 bg-card/70"
-            aria-label="Settings"
-            title="Settings"
-          >
-            <Settings className="h-4 w-4" />
-          </Button>
+          <div className="flex shrink-0 items-center gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => navigate("/profile")}
+              className="border-journal-accent/40 bg-card/70"
+              aria-label="Profile"
+              title="Profile"
+            >
+              <UserRound className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => navigate("/settings")}
+              className="border-journal-accent/40 bg-card/70"
+              aria-label="Settings"
+              title="Settings"
+            >
+              <Settings className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
 
         <div className="mb-6 max-w-3xl">
