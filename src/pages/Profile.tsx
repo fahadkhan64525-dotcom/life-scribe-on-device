@@ -37,6 +37,8 @@ const Profile = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const toastRef = useRef(toast);
+  toastRef.current = toast;
 
   const [localPhotoUrl, setLocalPhotoUrl] = useState<string | null>(null);
 
@@ -92,7 +94,7 @@ const Profile = () => {
         }
       } catch {
         if (active) {
-          toast({
+          toastRef.current({
             title: "Profile unavailable",
             description: "Your profile details could not be loaded. Please try again.",
             variant: "destructive",
@@ -107,7 +109,7 @@ const Profile = () => {
     return () => {
       active = false;
     };
-  }, [navigate, toast]);
+  }, [navigate]);
 
   const handleProfileChange = (field: keyof ProfileFields, value: string) => {
     setProfile((current) => ({ ...current, [field]: value }));
@@ -118,7 +120,7 @@ const Profile = () => {
     event.target.value = "";
     if (!file) return;
 
-    if (!Object.hasOwn(PHOTO_EXTENSIONS, file.type)) {
+    if (!Object.prototype.hasOwnProperty.call(PHOTO_EXTENSIONS, file.type)) {
       toast({ title: "Unsupported photo", description: "Choose a JPEG, PNG, or WebP image.", variant: "destructive" });
       return;
     }
